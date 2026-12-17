@@ -1,18 +1,15 @@
+import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowDown,
   ArrowRight,
   ArrowUpRight,
-  Building2,
   Compass,
-  HeartHandshake,
   Landmark,
   Leaf,
-  Sun,
-  TrendingUp,
 } from "lucide-react";
-import type { LucideIcon } from "lucide-react";
 import { InitialLoader } from "@/components/initial-loader";
+import { OfferingsReveal } from "@/components/offerings-reveal";
 import { ServiceShowcase } from "@/components/service-showcase";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
@@ -21,7 +18,7 @@ type Offering = {
   id: string;
   title: string;
   description: string;
-  icon: LucideIcon;
+  image: string;
   number: string;
 };
 
@@ -31,7 +28,7 @@ const offerings: Offering[] = [
     title: "Properties",
     description:
       "Explore individual property opportunities from J-KINGS Properties.",
-    icon: Building2,
+    image: "/assets/properties.jpeg",
     number: "01",
   },
   {
@@ -39,7 +36,7 @@ const offerings: Offering[] = [
     title: "Estates",
     description:
       "Learn about estate developments and the places taking shape around them.",
-    icon: Landmark,
+    image: "/assets/estates.jpeg",
     number: "02",
   },
   {
@@ -47,7 +44,7 @@ const offerings: Offering[] = [
     title: "Investment",
     description:
       "Find management-approved information about investment opportunities.",
-    icon: TrendingUp,
+    image: "/assets/investment.jpg",
     number: "03",
   },
   {
@@ -55,7 +52,7 @@ const offerings: Offering[] = [
     title: "Empowerment",
     description:
       "Discover J-KINGS Properties empowerment initiatives as details are confirmed.",
-    icon: HeartHandshake,
+    image: "/assets/empowerment.jpeg",
     number: "04",
   },
   {
@@ -63,7 +60,7 @@ const offerings: Offering[] = [
     title: "KINGS-ENERGY",
     description:
       "Explore solar and energy solutions from the KINGS-ENERGY offering.",
-    icon: Sun,
+    image: "/assets/kingsenergy.jpg",
     number: "05",
   },
 ];
@@ -190,21 +187,24 @@ export default function Home() {
               </p>
             </div>
 
-            <div className="offerings-grid">
-              {offerings.map((offering) => {
-                const Icon = offering.icon;
-                return (
-                  <article
-                    className="offering-card"
-                    id={offering.id}
-                    key={offering.id}
-                  >
-                    <div className="offering-card-top">
-                      <span className="offering-number">{offering.number}</span>
-                      <span className="offering-icon">
-                        <Icon aria-hidden="true" size={22} strokeWidth={1.7} />
-                      </span>
-                    </div>
+            <OfferingsReveal>
+              {offerings.map((offering) => (
+                <article
+                  className="offering-card"
+                  id={offering.id}
+                  key={offering.id}
+                >
+                  <div className="offering-image">
+                    <Image
+                      alt=""
+                      src={offering.image}
+                      fill
+                      sizes="(max-width: 380px) 100vw, (max-width: 720px) 50vw, (max-width: 1240px) 33vw, 20vw"
+                      className="offering-photo"
+                    />
+                    <span className="offering-number">{offering.number}</span>
+                  </div>
+                  <div className="offering-content">
                     <h3>{offering.title}</h3>
                     <p>{offering.description}</p>
                     <Link
@@ -215,10 +215,10 @@ export default function Home() {
                       Ask us about this
                       <ArrowUpRight aria-hidden="true" size={16} />
                     </Link>
-                  </article>
-                );
-              })}
-            </div>
+                  </div>
+                </article>
+              ))}
+            </OfferingsReveal>
           </div>
         </section>
 

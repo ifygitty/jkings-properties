@@ -27,7 +27,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 96px;
+  scroll-padding-top: 116px;
 }
 
 body {
@@ -94,9 +94,13 @@ button {
 .site-header {
   position: sticky;
   z-index: 50;
-  top: 0;
-  border-bottom: 1px solid rgb(41 40 36 / 7%);
-  background: rgb(247 245 240 / 93%);
+  top: 12px;
+  width: min(100% - 48px, 1280px);
+  margin: 12px auto 0;
+  border: 1px solid rgb(41 40 36 / 7%);
+  border-radius: 20px;
+  background: rgb(247 245 240 / 92%);
+  box-shadow: 0 8px 28px rgb(52 43 34 / 9%);
   backdrop-filter: blur(18px);
 }
 
@@ -106,6 +110,11 @@ button {
   align-items: center;
   justify-content: space-between;
   gap: 24px;
+  padding-inline: 22px;
+}
+
+.header-inner.page-shell {
+  width: 100%;
 }
 
 .header-brand {
@@ -856,14 +865,15 @@ button {
 }
 
 .offering-card {
+  overflow: hidden;
   display: flex;
-  min-height: 272px;
+  min-width: 0;
+  min-height: 310px;
   flex-direction: column;
   border: 1px solid var(--line);
   border-radius: 18px;
   background: var(--paper);
-  padding: 22px 20px 19px;
-  scroll-margin-top: 110px;
+  scroll-margin-top: 0;
   transition:
     box-shadow 220ms ease,
     transform 220ms ease,
@@ -876,28 +886,47 @@ button {
   box-shadow: 0 18px 40px rgb(52 43 34 / 8%);
 }
 
-.offering-card-top {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  margin-bottom: 29px;
+.offering-image {
+  position: relative;
+  height: 145px;
+  flex: 0 0 145px;
+  overflow: hidden;
+  background: var(--cream-deep);
+}
+
+.offering-image::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgb(41 40 36 / 48%), transparent 58%);
+  content: "";
+  pointer-events: none;
+}
+
+.offering-photo {
+  object-fit: cover;
+  transition: transform 400ms ease;
+}
+
+.offering-card:hover .offering-photo {
+  transform: scale(1.04);
 }
 
 .offering-number {
-  color: #a39d92;
+  position: absolute;
+  z-index: 1;
+  top: 16px;
+  left: 18px;
+  color: var(--paper);
   font-size: 10px;
-  font-weight: 650;
-  letter-spacing: 0.08em;
+  font-weight: 700;
+  letter-spacing: 0.12em;
 }
 
-.offering-icon {
-  display: grid;
-  width: 42px;
-  height: 42px;
-  place-items: center;
-  border-radius: 13px;
-  background: var(--red-wash);
-  color: var(--red-dark);
+.offering-content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 19px 18px 18px;
 }
 
 .offering-card h3 {
@@ -910,7 +939,7 @@ button {
 
 .offering-card p {
   margin: 10px 0 20px;
-  color: var(--muted);
+  color: var(--muted-dark);
   font-size: 11px;
   line-height: 1.75;
 }
@@ -932,6 +961,35 @@ button {
 
 .offering-link:hover svg {
   transform: translate(2px, -2px);
+}
+
+.offering-card.reveal-pending:not(:focus-within) {
+  opacity: 0;
+  translate: 0 18px;
+}
+
+.offering-card.reveal-visible {
+  animation: offering-reveal 600ms ease both;
+}
+
+.offering-card.reveal-visible:focus-within {
+  animation: none;
+}
+
+.offering-card:nth-child(2) { animation-delay: 80ms; }
+.offering-card:nth-child(3) { animation-delay: 160ms; }
+.offering-card:nth-child(4) { animation-delay: 240ms; }
+.offering-card:nth-child(5) { animation-delay: 320ms; }
+
+@keyframes offering-reveal {
+  from {
+    opacity: 0;
+    translate: 0 18px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
 }
 
 .values-section {
@@ -1406,14 +1464,16 @@ button {
 
   .mobile-nav {
     position: absolute;
-    top: calc(100% + 1px);
+    top: calc(100% + 8px);
     right: 0;
     left: 0;
     display: grid;
     max-height: 0;
     overflow: hidden;
     border-bottom: 1px solid transparent;
-    background: var(--cream);
+    border-radius: 16px;
+    background: rgb(247 245 240 / 98%);
+    box-shadow: 0 14px 30px rgb(52 43 34 / 10%);
     padding-inline: max(24px, calc((100% - 760px) / 2));
     opacity: 0;
     visibility: hidden;
@@ -1426,7 +1486,7 @@ button {
   }
 
   .mobile-nav.is-open {
-    max-height: 84vh;
+    max-height: min(75vh, 550px);
     overflow-y: auto;
     border-color: var(--line);
     padding-block: 12px 23px;
@@ -1513,7 +1573,7 @@ button {
   }
 
   .hero-section {
-    height: calc(100svh - 87px);
+    height: calc(100svh - 100px);
     min-height: initial;
     padding-block: clamp(18px, 4vh, 36px);
   }
@@ -1563,6 +1623,18 @@ button {
 
   .header-inner {
     min-height: 70px;
+  }
+
+  .site-header {
+    top: 8px;
+    width: calc(100% - 32px);
+    margin-top: 8px;
+    border-radius: 16px;
+  }
+
+  .header-inner.page-shell {
+    width: 100%;
+    padding-inline: 16px;
   }
 
   .header-brand {
@@ -1738,12 +1810,11 @@ button {
   }
 
   .offering-card {
-    min-height: 252px;
-    padding: 17px 15px 16px;
+    min-height: 300px;
   }
 
-  .offering-card-top {
-    margin-bottom: 22px;
+  .offering-content {
+    padding: 16px 15px;
   }
 
   .offering-card h3 {
@@ -1751,11 +1822,11 @@ button {
   }
 
   .offering-card p {
-    font-size: 10px;
+    font-size: 11px;
   }
 
   .offering-link {
-    font-size: 9px;
+    font-size: 10px;
   }
 
   .values-layout {
@@ -1853,7 +1924,7 @@ button {
   }
 
   .offering-card {
-    min-height: 225px;
+    min-height: 290px;
   }
 }
 
@@ -1877,6 +1948,13 @@ button {
 
   .initial-loader .loader-logo {
     opacity: 1;
+  }
+
+  .offering-card.reveal-pending,
+  .offering-card.reveal-visible {
+    opacity: 1;
+    translate: none;
+    animation: none;
   }
 }
 
