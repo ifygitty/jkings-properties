@@ -3,11 +3,13 @@
 import Image from "next/image";
 import { ArrowLeft, ArrowRight, Check, Star } from "lucide-react";
 import { useEffect, useState } from "react";
+import type { ReactNode } from "react";
 
 type ServiceSlide = {
   id: string;
   title: string;
   image: string;
+  banner: string;
   alt: string;
   labels: [string, string];
   highlight: string;
@@ -19,6 +21,7 @@ const slides: ServiceSlide[] = [
     id: "estates",
     title: "Estate services",
     image: "/assets/skraperhero.jpg",
+    banner: "/assets/propertybannerhero.jpeg",
     alt: "Modern city buildings representing estate services",
     labels: ["Estate development", "Property opportunities"],
     highlight: "Explore estate opportunities",
@@ -28,6 +31,7 @@ const slides: ServiceSlide[] = [
     id: "empowerment",
     title: "Empowerment",
     image: "/assets/empowermenthero.jpg",
+    banner: "/assets/empowermentbannerhero.jpg",
     alt: "People joining hands in a team gesture",
     labels: ["Empowering individuals", "Creating opportunities"],
     highlight: "A focus on opportunity",
@@ -37,6 +41,7 @@ const slides: ServiceSlide[] = [
     id: "investment",
     title: "Investment",
     image: "/assets/investmenthero.png",
+    banner: "/assets/investmentbannerhero.jpeg",
     alt: "Hands protecting a growing plant above coins",
     labels: ["Investment opportunities", "Building long-term value"],
     highlight: "Explore investment information",
@@ -46,6 +51,7 @@ const slides: ServiceSlide[] = [
     id: "kings-energy",
     title: "KINGS-ENERGY",
     image: "/assets/energyhero.jpeg",
+    banner: "/assets/energybannerhero.jpeg",
     alt: "Solar panels with a technician inspecting the installation",
     labels: ["Solar energy solutions", "Explore energy options"],
     highlight: "Solar and energy solutions",
@@ -53,7 +59,7 @@ const slides: ServiceSlide[] = [
   },
 ];
 
-export function ServiceShowcase() {
+export function ServiceShowcase({ children }: { children: ReactNode }) {
   const [activeIndex, setActiveIndex] = useState(0);
   const [reducedMotion, setReducedMotion] = useState(false);
   const [paused, setPaused] = useState(false);
@@ -79,7 +85,7 @@ export function ServiceShowcase() {
   };
   const activeSlide = slides[activeIndex];
 
-  return (
+  const showcase = (
     <div
       aria-label="J-KINGS Properties service showcase"
       className="showcase"
@@ -209,5 +215,35 @@ export function ServiceShowcase() {
         </div>
       </div>
     </div>
+  );
+
+  return (
+    <>
+      <div className="hero-background" aria-hidden="true">
+        {slides.map((slide, index) => (
+          <div
+            className={activeIndex === index ? "hero-banner is-current" : "hero-banner"}
+            key={slide.id}
+          >
+            <Image
+              alt=""
+              className="hero-banner-photo"
+              fill
+              loading="eager"
+              priority={index === 0}
+              sizes="100vw"
+              src={slide.banner}
+            />
+          </div>
+        ))}
+        <span className="hero-orbit hero-orbit-one" />
+        <span className="hero-orbit hero-orbit-two" />
+        <span className="hero-grid" />
+      </div>
+      <div className="page-shell hero-layout">
+        {children}
+        {showcase}
+      </div>
+    </>
   );
 }

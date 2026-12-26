@@ -93,12 +93,17 @@ export default function Home() {
       <SiteHeader />
       <main id="top">
         <section className="hero-section" aria-labelledby="hero-heading">
-          <div className="hero-background" aria-hidden="true">
-            <span className="hero-orbit hero-orbit-one" />
-            <span className="hero-orbit hero-orbit-two" />
-            <span className="hero-grid" />
-          </div>
-          <div className="page-shell hero-layout">
+          <svg aria-hidden="true" className="hero-clip-definition" width="0" height="0">
+            <defs>
+              <clipPath id="hero-silhouette" clipPathUnits="objectBoundingBox">
+                <path d="M0 0 H1 V.88 Q1 .9 .98 .9 H.43 C.34 .9 .37 1 .29 1 H.02 Q0 1 0 .98 Z" />
+              </clipPath>
+              <clipPath id="hero-silhouette-mobile" clipPathUnits="objectBoundingBox">
+                <path d="M0 0 H1 V.83 Q1 .85 .98 .85 H.42 C.33 .85 .36 1 .27 1 H.02 Q0 1 0 .98 Z" />
+              </clipPath>
+            </defs>
+          </svg>
+          <ServiceShowcase>
             <div className="hero-copy">
               <p className="eyebrow">
                 <span className="eyebrow-mark" />
@@ -118,22 +123,23 @@ export default function Home() {
                   Explore our offerings
                   <ArrowUpRight aria-hidden="true" size={18} />
                 </Link>
-                <Link className="button button-text" href="#contact">
-                  Contact J-KINGS
-                  <ArrowRight aria-hidden="true" size={17} />
-                </Link>
-              </div>
-              <div className="hero-proof">
-                <span className="proof-icon">
-                  <Compass aria-hidden="true" size={17} />
-                </span>
-                <p>
-                  <strong>Five areas of focus</strong>
-                  <span>One J-KINGS Properties introduction</span>
-                </p>
               </div>
             </div>
-            <ServiceShowcase />
+          </ServiceShowcase>
+          <div className="hero-bottom">
+            <div className="hero-proof">
+              <span className="proof-icon">
+                <Compass aria-hidden="true" size={17} />
+              </span>
+              <p>
+                <strong>Five areas of focus</strong>
+                <span>One J-KINGS Properties introduction</span>
+              </p>
+            </div>
+            <Link className="button button-text" href="#contact">
+              Contact J-KINGS
+              <ArrowRight aria-hidden="true" size={17} />
+            </Link>
           </div>
           <Link className="scroll-cue" href="#about" aria-label="Scroll to About">
             <span>Discover J-KINGS</span>
@@ -199,7 +205,7 @@ export default function Home() {
                       alt=""
                       src={offering.image}
                       fill
-                      sizes="(max-width: 380px) 100vw, (max-width: 720px) 50vw, (max-width: 1240px) 33vw, 20vw"
+                      sizes="(max-width: 720px) 100vw, (max-width: 1023px) 50vw, 33vw"
                       className="offering-photo"
                     />
                     <span className="offering-number">{offering.number}</span>
