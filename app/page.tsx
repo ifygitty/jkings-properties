@@ -110,14 +110,14 @@ export default function Home() {
                 J-KINGS Properties
               </p>
               <h1 id="hero-heading">
-                Building opportunities.
-                <span> Creating value.</span>
-                <span className="headline-accent"> Empowering futures.</span>
+                Real Estate Made Easy &
+                <span> Transparent.</span>
+                {/* <span className="headline-accent"> Empowering futures.</span> */}
               </h1>
-              <p className="hero-description">
+              {/* <p className="hero-description">
                 Explore properties, estates, investment, empowerment and
                 KINGS-ENERGY solar solutions from J-KINGS Properties.
-              </p>
+              </p> */}
               <div className="hero-actions">
                 <Link className="button button-primary" href="#offerings">
                   Explore our offerings
@@ -133,7 +133,7 @@ export default function Home() {
               </span>
               <p>
                 <strong>Five areas of focus</strong>
-                <span>One J-KINGS Properties introduction</span>
+                {/* <span>One J-KINGS Properties introduction</span> */}
               </p>
             </div>
             <Link className="button button-text" href="#contact">
