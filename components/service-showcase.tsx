@@ -231,7 +231,8 @@ export function ServiceShowcase({ children }: { children: ReactNode }) {
               fill
               loading="eager"
               priority={index === 0}
-              sizes="100vw"
+              quality={90}
+              sizes="(max-width: 720px) 200vw, 100vw"
               src={slide.banner}
             />
           </div>

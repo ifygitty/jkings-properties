@@ -251,7 +251,7 @@ button {
 }
 
 .hero-banner.is-current .hero-banner-photo {
-  transform: scale(1.09);
+  transform: scale(1.025);
 }
 
 .hero-background::after {
